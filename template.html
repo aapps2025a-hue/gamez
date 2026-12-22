@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gamez · Play</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9ff;color:#211b38;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif}button,input,select{font:inherit;color:inherit}button{border:0;background:none;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s}button:hover{transform:translateY(-2px);color:#7544ea}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}header{background:white;border-bottom:1px solid #eae8f3}nav,main{width:min(1180px,91%);margin:auto}nav,.row,.end,.title{display:flex;align-items:center;gap:16px}nav{height:82px;gap:30px}.brand{font:1000 36px Arial;letter-spacing:-2px;padding:0;margin-right:20px}.brand svg{width:46px;height:40px;color:#7646f4}.tab{height:100%;border-bottom:3px solid transparent;padding:4px 3px 0;color:#706b82}.active{color:#7240ed;border-color:currentColor}.end{margin-left:auto}.search{display:flex;gap:8px;background:#f6f5fb;border-radius:30px;padding:12px 17px;color:#817a96}.search input{width:163px;background:none;border:0;outline:none}.search:focus-within{outline:2px solid #7952ed}.profile{border-radius:100px;background:#eee7ff;color:#6332d3;padding:11px 16px}
+#hero{position:relative;isolation:isolate;overflow:hidden;border-radius:25px;margin:30px auto 36px;color:white;background:#6640dc url(HERO_ART) center/cover;min-height:320px;aspect-ratio:3.5;padding:0 4.4%;display:flex;flex-direction:column;justify-content:center;align-items:start}
+#hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#492197ea,#5628b1aa 31%,transparent 62%);z-index:-1}
+#feature{font-size:12px;letter-spacing:1.6px;font-weight:800;color:#ffe977}h1{font-size:clamp(44px,5vw,72px);letter-spacing:-3px;margin:12px 0 5px;font-weight:900}p{line-height:1.5;margin:5px 0 20px}#tagline{max-width:48%}.primary{padding:14px 25px;border-radius:14px;background:#ffdd55;color:#25173d;box-shadow:0 4px #d99235;font-size:17px;font-weight:800}#dots{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);display:flex;gap:7px}#dots button{background:#ffffff80;border-radius:10px;width:9px;height:9px;padding:0}#dots .on{background:white;width:26px}.arrows{position:absolute;bottom:21px;right:24px;display:flex;gap:9px}.circle{background:#ffffffed;border-radius:50%;width:39px;height:39px;color:#241943}.arrows button{color:white;background:#21133a61;border:1px solid #ffffff60}
+h2{font-size:29px;letter-spacing:-1px;margin:0;font-weight:800}.title{justify-content:space-between;margin-bottom:21px}#heading svg{width:29px;height:29px;color:#7646f4;margin-right:9px;vertical-align:-4px}#filters{display:flex;gap:8px}#filters button{font-size:14px;padding:10px 18px;background:white;border-radius:24px;border:1px solid #e6e2f0}#filters .chosen{background:#7144ec;color:white;border-color:#7144ec}#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:23px;margin-bottom:50px}article{position:relative;min-width:0}article>.open{display:block;width:100%;padding:0;text-align:left;background:white;border-radius:19px;overflow:hidden;box-shadow:0 3px 12px #331f6310;border:1px solid #ece9f4}article img{width:100%;aspect-ratio:1.62;object-fit:cover;display:block;background:#ece5ff}article b{display:block;font-size:19px;letter-spacing:-.4px;margin:15px 16px 7px;overflow-wrap:anywhere}small{display:flex;justify-content:space-between;margin:0 16px 17px;color:#776e8b;font-size:14px;font-weight:500}.love{position:absolute;right:12px;top:12px;width:35px;height:35px}.saved svg{fill:#fc4677;color:#fc4677}dialog{border:none;border-radius:23px;padding:26px;width:min(92%,425px);color:inherit}dialog::backdrop{background:#15102dbd}.close{margin-left:auto;background:#f3f0fc}form label{display:block;font-weight:bold;margin:20px 0}form input,select{width:100%;border:1px solid #ddd6ed;padding:12px;border-radius:10px;margin-top:8px}#player{width:min(94%,850px);padding:16px}iframe{display:block;width:100%;height:min(62vh,550px);border:none;border-radius:14px;background:#211b41;margin-top:14px}#info{margin:10px 4px 0;font-size:14px;overflow-wrap:anywhere}[hidden]{display:none!important}
+@media(max-width:950px){nav{gap:15px}.brand{margin:0}.search input{width:100px}#grid{grid-template-columns:repeat(3,1fr)}.title{align-items:start;flex-direction:column}#hero{background-position:66% center}}
+@media(max-width:760px){nav{flex-wrap:wrap;height:auto;padding:11px 0;gap:12px}.brand{font-size:29px}.tab{order:3;height:39px;font-size:14px}.end{display:contents}.profile{margin-left:auto}.search{order:4;flex:1;padding:9px;min-width:85px}.search input{min-width:0;width:100%;font-size:13px}#hero{margin:17px 0 23px;min-height:265px;background-position:68% center;border-radius:17px}#hero:before{background:linear-gradient(90deg,#472290ee,transparent 90%)}h1{font-size:36px;letter-spacing:-2px;max-width:55%}#tagline{font-size:14px}#grid{grid-template-columns:repeat(2,1fr);gap:13px}#filters{overflow:auto;width:100%}#filters button{padding:9px 13px}article b{font-size:16px;margin:12px 9px 6px}small{margin:0 9px 12px;font-size:12px}.love{top:6px;right:6px;width:30px;height:30px}.arrows{right:12px;bottom:13px}#dots{display:none}.primary{padding:12px 16px}h2{font-size:24px}.title{gap:12px}#feature{font-size:10px}}
+
+body:has(#player[open]){overflow:hidden}
+#player{margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border-radius:0;background:#211b41;color:white;overflow:hidden}
+#player[open]{display:flex;flex-direction:column}
+#player .row{padding:9px 16px;gap:12px;background:#171230}
+#back{padding:9px 15px;border-radius:12px;background:#7544ea;color:white;flex:none}
+#playing{font-size:18px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage{flex:1;min-height:0}
+#stage iframe{height:100%;margin:0;border-radius:0}
+#info{margin:0;padding:7px 16px;font-size:13px;color:#ddd5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#external{color:white;font-size:13px;margin-left:auto}
+#shortcut{margin-left:auto;color:#d4cbff;font-size:13px;white-space:nowrap}
+@media(max-width:680px),(max-height:520px){#info,#shortcut{display:none}#player .row{padding:5px 8px}#back{padding:6px 10px}}
+</style>
+<header><nav><button class="brand" id="home"><svg viewBox="0 0 48 40"><path fill="currentColor" d="M15 6Q7 6 5 15L2 29Q2 40 12 34L18 28H30L36 34Q46 40 46 29L43 15Q41 6 33 6Z"/><path stroke="white" stroke-width="3.5" d="M10 17h9m-4.5-4.5v9M31 19h.5M36 14h.5"/></svg>Gamez</button><button id="discover" class="tab active" data-icon="browse">Discover</button><button id="favorites" class="tab" data-icon="heart">Favorites</button><div class="end"><label class="search" data-icon="search"><input id="query" type="search" placeholder="Search games" aria-label="Search games"></label><button class="profile" id="profile" data-icon="user">My profile</button></div></nav></header>
+<main><section id="hero"><div id="feature" data-icon="star"> FEATURED GAME</div><h1 id="gameTitle"></h1><p id="tagline"></p><button class="primary" data-icon="play" id="play">Play now</button><div id="dots"></div><div class="arrows"><button class="circle" id="prev" data-icon="prev" aria-label="Previous"></button><button class="circle" id="next" data-icon="next" aria-label="Next"></button></div></section>
+<div class="title"><h2 id="heading"></h2><div id="filters"></div></div><div id="grid"></div></main>
+<dialog id="settings"><div class="row"><h2>My profile</h2><button class="circle close" data-icon="x" aria-label="Close"></button></div><p>Get game picks based on your age and preferences. Saved only in this browser.</p><form id="prefs"><label>Age<input type="number" required min="1" max="120" id="age"></label><label>I’m a<select id="gender"><option value="">Prefer not to say</option><option value="female">Girl</option><option value="male">Boy</option></select></label><div class="row"><button class="primary">Show my picks</button><button type="button" id="reset">Clear profile</button></div></form></dialog>
+<dialog id="player" aria-labelledby="playing"><div class="row"><button id="back" class="close" data-icon="prev" aria-keyshortcuts="Control+4 Meta+4 Escape">Back</button><h2 id="playing"></h2><a id="external" target="_blank" rel="noopener noreferrer">Creator’s site ↗</a><span id="shortcut">Esc to go back</span></div><div id="stage"></div><p id="info"></p></dialog>
+<script>
+const games=/*CATALOG*/, $=id=>document.getElementById(id)
+const paths={heart:'M12 21C-8 8 6 -1 12 6C18 -1 32 8 12 21Z',browse:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6',user:'M16 7a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21q0-7 8-7t8 7',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',play:'M6 3L21 12 6 21Z',prev:'M15 6l-6 6 6 6',next:'M9 6l6 6-6 6',x:'M6 6l12 12M6 18L18 6',spark:'M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3M19 2v6m-3-3h6'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="'+(['star','play','spark'].includes(k)?'currentColor':'none')+'" d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
+let state={likes:[]},fav=false,cat='All',slide=0,current
+try{Object.assign(state,JSON.parse(localStorage.gamez))}catch{}
+function save(){try{localStorage.gamez=JSON.stringify(state)}catch{}render()}
+const featured=['0-space-paws','1-slime-hop','2-doodle-doll'].map(id=>games.find(g=>g.id===id)).filter(Boolean)
+function show(n){
+ slide=(n+featured.length)%featured.length
+ let g=featured[slide];if(!g)return
+ $('gameTitle').textContent=g.name;$('tagline').textContent=g.desc
+ $('hero').style.backgroundImage=g.id==='0-space-paws'?'':'url("'+g.logo.replaceAll('"','%22')+'")'
+ $('hero').style.backgroundSize=g.id==='0-space-paws'?'':'auto 100%'
+ $('hero').style.backgroundPosition=slide?'right center':''
+ $('hero').style.backgroundRepeat='no-repeat'
+ $('play').onclick=()=>launch(g)
+ $('dots').replaceChildren(...featured.map((f,i)=>{let b=document.createElement('button');b.ariaLabel=f.name;b.className=i===slide?'on':'';b.onclick=()=>show(i);return b}))
+}
+$('prev').onclick=()=>show(slide-1);$('next').onclick=()=>show(slide+1)
+function launch(g){
+ current=g;$('playing').textContent=g.name;$('info').textContent=g.desc+' · By '+g.creator+' · Ages '+g.min+'–'+g.max
+ let frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';frame.title=g.name
+ $('external').hidden=typeof g.game!=='string'
+ if(typeof g.game==='string')$('external').href=frame.src=g.game
+ else {
+   const bridge='<script>('+exitKeys.toString()+')(function(){parent.postMessage("gamez:back","*")})<\/script>'
+   const html=g.game.html
+   const start=html.match(/^\s*<!doctype[^>]*>/i)?.[0].length||0
+   frame.srcdoc=html.slice(0,start)+bridge+html.slice(start)
+ }
+ $('stage').replaceChildren(frame)
+ if(!$('player').open){
+   $('player').showModal()
+   if(!document.fullscreenElement && document.fullscreenEnabled){
+     document.documentElement.requestFullscreen().then(()=>{
+       if($('player').open) ownsScreen=true
+       else document.exitFullscreen().catch(()=>{})
+     }).catch(()=>{})
+   }
+ }
+ frame.focus()
+}
+let ownsScreen=false
+function exitKeys(closeGame){
+ addEventListener('keydown',e=>{
+   if(e.key==='Escape'||((e.ctrlKey||e.metaKey)&&(e.code==='Digit4'||e.key==='4'))){
+     if(closeGame()!==false){e.preventDefault();e.stopImmediatePropagation()}
+   }
+ },true)
+}
+exitKeys(()=>{if(!$('player').open)return false;$('player').close()})
+onmessage=e=>{
+ if(!e.source||e.source!==$('stage').firstChild?.contentWindow||!$('player').open)return
+ if(e.data==='gamez:back')$('player').close()
+ if(e.data==='restart'&&current.game.html)launch(current)
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(ownsScreen&&!document.fullscreenElement){ownsScreen=false;$('player').close()}
+})
+$('player').onclose=()=>{
+ $('stage').replaceChildren()
+ if(ownsScreen&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})
+ ownsScreen=false
+}
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+function score(g){return state.age>=g.min&&state.age<=g.max?2+Number(!state.gender||g.gender==='both'||g.gender===state.gender):0}
+function render(){
+ let q=$('query').value.trim().toLowerCase()
+ $('hero').hidden=fav||!!q||!featured.length
+ $('discover').classList.toggle('active',!fav);$('favorites').classList.toggle('active',fav)
+ $('heading').innerHTML=icon(fav?'heart':'spark')+(fav?'Favorites':q?'Search results':state.age?'For you':'All games')
+ $('filters').replaceChildren(...['All','Arcade','Puzzle','Action','Creative'].map(k=>{let b=document.createElement('button');b.textContent=k;b.className=k===cat?'chosen':'';b.onclick=()=>{cat=k;render()};return b}))
+ let list=games.filter(g=>(!fav||state.likes.includes(g.id))&&(cat==='All'||g.category===cat)&&(g.name+' '+g.desc+' '+g.creator).toLowerCase().includes(q)).sort((a,b)=>score(b)-score(a))
+ $('grid').replaceChildren(...list.map(g=>{
+ let a=document.createElement('article'),liked=state.likes.includes(g.id)
+ a.innerHTML='<button class="open"><img alt="" referrerpolicy="no-referrer"><b></b><small></small></button><button class="circle love">'+icon('heart')+'</button>'
+ a.querySelector('img').src=g.logo;a.querySelector('b').textContent=g.name
+ let sm=a.querySelector('small');sm.textContent=g.category;let range=document.createElement('span');range.textContent=score(g)===3?'★ Match':g.min+(g.max>=99?'+':'–'+g.max);sm.append(range)
+ a.firstChild.onclick=()=>launch(g)
+ let b=a.lastChild;b.classList.toggle('saved',liked);b.ariaLabel=(liked?'Unfavorite ':'Favorite ')+g.name;b.onclick=()=>{state.likes=liked?state.likes.filter(i=>i!==g.id):state.likes.concat(g.id);save()}
+ return a
+ }))
+ if(!list.length)$('grid').textContent=fav&&!state.likes.length?'Tap a heart to save a game.':'No games match your filters.'
+}
+function page(f){fav=f;cat='All';$('query').value='';render()}
+$('favorites').onclick=()=>page(true);$('home').onclick=$('discover').onclick=()=>page(false);$('query').oninput=render
+$('profile').onclick=()=>{$('age').value=state.age||'';$('gender').value=state.gender||'';$('settings').showModal()}
+$('prefs').onsubmit=e=>{e.preventDefault();state.age=+$('age').value;state.gender=$('gender').value;$('settings').close();page(false);save();$('heading').scrollIntoView({block:'nearest'})}
+$('reset').onclick=()=>{delete state.age;delete state.gender;save();$('settings').close()}
+show(0);render()
+</script></html>
