@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><style>body{background:#211b41;color:white;text-align:center;font:bold 17px system-ui;margin:8px}canvas{width:min(100%,115vh);background:linear-gradient(#3c267b,#9366ef);touch-action:none;border-radius:16px}button{font:bold 20px system-ui;padding:10px;border:0;border-radius:10px;background:#8455de;color:white;cursor:pointer;margin:3px}.cards{display:grid;grid-template-columns:repeat(4,1fr);max-width:460px;margin:auto}.cards button{font-size:clamp(22px,6vh,36px);height:16vh}#result{position:fixed;inset:0;background:#211b41de;padding-top:25vh;font-size:28px}body{height:calc(100dvh - 16px);display:flex;flex-direction:column;align-items:center}#board{width:100%;flex:1;min-height:0;container-type:size;display:grid;place-items:center}canvas{width:min(100cqw,160cqh);height:auto}.cards{width:min(96vw,84vh);max-width:760px}.cards button{height:20vh}@media(max-height:500px){body{font-size:14px}button{padding:5px;font-size:15px}}</style>
+<div id="statusbar">Move with pointer or ← → <span id="points"></span> <span id="timer"></span></div><div id="panel"></div><div id="board"><canvas id="canvas" width="640" height="400"></canvas></div><div id="result" hidden></div>
+<script>
+{ let c=canvas.getContext('2d'),score=0,over=false,x=320,py=0,keys={},tap=()=>{},palette=['#ff5679','#ffd448','#38dcd7','#8341fe','#92ed57','#723d2a']
+function button(s,fn,parent=panel){let b=document.createElement('button');b.textContent=s;b.onclick=fn;parent.append(b);return b}
+function add(){points.textContent=' · '+ ++score}
+function end(msg='Game over'){over=true;result.hidden=false;result.textContent=msg+' · '+score+' ';button('Play again',()=>{parent.postMessage('restart','*')},result)}
+function move(e){let r=canvas.getBoundingClientRect();x=(e.clientX-r.left)*640/r.width;py=(e.clientY-r.top)*400/r.height}
+canvas.onpointermove=move;canvas.onpointerdown=e=>{move(e);tap()};onkeydown=e=>{keys[e.key]=true;if(e.code==='Space')tap()};onkeyup=e=>keys[e.key]=false
+function icon(v,u,y){c.font='38px Arial';c.textAlign='center';c.textBaseline='middle';c.fillText(v,u,y)}
+function loop(draw){let t=0,last=0;function frame(ms){if(over)return;if(ms-last>=15){last=ms;if(keys.ArrowLeft)x-=7;if(keys.ArrowRight)x+=7;x=Math.max(18,Math.min(x,622));c.clearRect(0,0,640,400);draw(t++)}requestAnimationFrame(frame)}frame(0)}
+function rain(player,good,bad){let drops=[];loop(t=>{if(t%32===0)drops.push({x:25+590*Math.random(),y:0,b:t>0&&Math.random()<.45});icon(player,x,355);drops=drops.filter(p=>{icon(p.b?bad:good,p.x,p.y+=3+score*.12);if(Math.hypot(x-p.x,355-p.y)<35){p.b?end():add();return false}return p.y<410})})}
+rain('🏎️','🪙','🚙')
+}</script>
