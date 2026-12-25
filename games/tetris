@@ -1,0 +1,10 @@
+{
+  "Name": "Tetris",
+  "Description": "Play classic tetris.",
+  "Logo url/location": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Tetris_logo_2019.svg/3840px-Tetris_logo_2019.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+  "Game url/location": "https://tetris-gamez.oneapp.dev/",
+  "Age": "5",
+  "Gender": "both",
+  "Category": "Arcade",
+  "Creator": "ARCADE GAMES"
+}
